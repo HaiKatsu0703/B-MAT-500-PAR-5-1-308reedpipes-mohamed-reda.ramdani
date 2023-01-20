@@ -10,11 +10,77 @@ class Runner:
     def __init__(self, argv):
         self.args = argv
         self.len_args = len(self.args)
+        self.list_args = self.put_args_in_list()
+        self.vec_res = [0, 0, 0, 0, 0] # list to complete for the print vector result
+        self.abs_list = []  # list to complete for the print of abs value
+        self.rad_list = []  # list to complete for the print of rad value
 
     def put_args_in_list(self):
+        list_args = []
         for i in range(1, self.len_args):
-            self.list_args.append(self.args[i])
-        # print("self.list_args =", self.list_args)
-   
+            list_args.append(self.args[i])
+        #print("list_args =", list_args)
+        return list_args
+
+
+    def display_vector_result(self):
+        print("vector result: [", end='')
+        for i in range(len(self.vec_res)):
+            if i == len(self.vec_res) - 1:
+                print(f"{self.vec_res[-1]:.1f}]")
+                break
+            print(f"{self.vec_res[i]:.1f}, ", end="")
+
+
+    def fill_abs_list(self): # abs_list to fill here
+        self.abs_list = [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0] # to remove
+
+
+    def fill_rad_list(self): # rad_list to fill here
+        self.rad_list = [1.5, 1.7, 1.9, 2.1, 2.1, 2.0, 1.8, 1.8, 2.4, 3.5, 5.0] # to remove
+
+
+    def display_all(self):
+        for i in range(int(self.list_args[-1])):
+            print("abscissa:", f"{self.abs_list[i]:.1f}", "cm\tradius:", f"{self.rad_list[i]:.1f}", "cm")
+
+
     def runner(self):
-        print("OK")
+        self.display_vector_result()
+        self.fill_abs_list()
+        self.fill_rad_list()
+        self.display_all()
+
+
+# Memo: Subject example
+#
+#./308reedpipes 1.5 2 2 2 5 11
+# vector result: [0.0, 0.0, 0.0, 0.2, 0.0]
+# abscissa: 0.0 cm radius:  1.5 cm
+# abscissa: 2.0 cm radius:  1.7 cm
+# abscissa: 4.0 cm radius:  1.9 cm
+# abscissa: 6.0 cm radius:  2.1 cm
+# abscissa: 8.0 cm radius:  2.1 cm
+# abscissa: 10.0 cm radius: 2.0 cm
+# abscissa: 12.0 cm radius: 1.8 cm
+# abscissa: 14.0 cm radius: 1.8 cm
+# abscissa: 16.0 cm radius: 2.4 cm
+# abscissa: 18.0 cm radius: 3.5 cm
+# abscissa: 20.0 cm radius: 5.0 cm
+#
+#
+# ./308reedpipes 2 3 2 4 5 13
+# vector result: [0.0, -0.2, 0.3, -0.1, 0.0]
+# abscissa: 0.0 cm radius: 2.0 cm
+# abscissa: 1.7 cm radius: 2.6 cm
+# abscissa: 3.3 cm radius: 3.0 cm
+# abscissa: 5.0 cm radius: 3.0 cm
+# abscissa: 6.7 cm radius: 2.6 cm
+# abscissa: 8.3 cm radius: 2.2 cm
+# abscissa: 10.0 cm radius: 2.0 cm
+# abscissa: 11.7 cm radius: 2.4 cm
+# abscissa: 13.3 cm radius: 3.2 cm
+# abscissa: 15.0 cm radius: 4.0 cm
+# abscissa: 16.7 cm radius: 4.5 cm
+# abscissa: 18.3 cm radius: 4.8 cm
+# abscissa: 20.0 cm radius: 5.0 cm
