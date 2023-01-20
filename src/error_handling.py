@@ -21,9 +21,9 @@ def display_usage():
     exit(0)
 
 
-def get_nb_type(type, int):
+def get_nb_type(type, int_nb):
     try:
-        type(int)
+        type(int_nb)
         status = True
     except:
         status = False
@@ -36,6 +36,6 @@ def args_handling(argv):
         return display_usage()
     if len(argv) != 7:
         raise TypeError
-    #for i in range(1, len(argv)):
-    #    if get_nb_type(int, argv[i]) == False:
-    #        raise TypeError
+    for i in range(1, len(argv)):
+        if get_nb_type(float, argv[i]) == False or float(argv[i]) <= 0:
+            raise TypeError
