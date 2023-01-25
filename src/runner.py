@@ -19,7 +19,7 @@ class Runner:
     def put_args_in_list(self):
         list_args = []
         for i in range(1, self.len_args):
-            list_args.append(self.args[i])
+            list_args.append(float(self.args[i]))
         #print("list_args =", list_args)
         return list_args
 
@@ -38,11 +38,15 @@ class Runner:
 
 
     def fill_abs_list(self): # abs_list to fill here
-        self.abs_list = [0.0, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0] # to remove
+        first_point_abs = 0.0
+        last_point_abs = 20.0
+        self.abs_list = [first_point_abs, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, last_point_abs] # to remove
 
 
     def fill_rad_list(self): # rad_list to fill here
-        self.rad_list = [1.5, 1.7, 1.9, 2.1, 2.1, 2.0, 1.8, 1.8, 2.4, 3.5, 5.0] # to remove
+        first_point_rad = self.list_args[0]
+        last_point_rad = self.list_args[-2]
+        self.rad_list = [first_point_rad, 1.7, 1.9, 2.1, 2.1, 2.0, 1.8, 1.8, 2.4, 3.5, last_point_rad] # to remove
 
 
     def display_all(self):
