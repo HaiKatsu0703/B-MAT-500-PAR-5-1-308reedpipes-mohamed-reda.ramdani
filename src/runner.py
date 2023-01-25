@@ -1,6 +1,6 @@
 ##
-## EPITECH PROJECT, 2022
-## 307multigrains [WSL: Ubuntu-22.04]
+## EPITECH PROJECT, 2023
+## 308reedpipes [WSL: Ubuntu-22.04]
 ## File description:
 ## runner
 ##
@@ -11,9 +11,10 @@ class Runner:
         self.args = argv
         self.len_args = len(self.args)
         self.list_args = self.put_args_in_list()
-        self.vec_res = [0, 0, 0, 0, 0] # list to complete for the print vector result
-        self.abs_list = []  # list to complete for the print of abs value
-        self.rad_list = []  # list to complete for the print of rad value
+        self.vec_res = [] # list to complete for the print vector result
+        self.abs_list = [] # list to complete for the print of abs value
+        self.rad_list = [] # list to complete for the print of rad value
+
 
     def put_args_in_list(self):
         list_args = []
@@ -21,6 +22,10 @@ class Runner:
             list_args.append(self.args[i])
         #print("list_args =", list_args)
         return list_args
+
+
+    def fill_vec_res_list(self):
+        self.vec_res = [0.0, 0.0, 0.0, 0.2, 0.0] # to remove
 
 
     def display_vector_result(self):
@@ -46,6 +51,7 @@ class Runner:
 
 
     def runner(self):
+        self.fill_vec_res_list()
         self.display_vector_result()
         self.fill_abs_list()
         self.fill_rad_list()

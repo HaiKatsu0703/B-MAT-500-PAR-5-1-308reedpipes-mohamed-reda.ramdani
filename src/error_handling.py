@@ -1,6 +1,6 @@
 ##
 ## EPITECH PROJECT, 2023
-## MATHS [WSL: Ubuntu-22.04]
+## 308reedpipes [WSL: Ubuntu-22.04]
 ## File description:
 ## error_handling
 ##
