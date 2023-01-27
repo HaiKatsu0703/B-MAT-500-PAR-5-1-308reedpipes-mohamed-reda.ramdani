@@ -23,9 +23,42 @@ class Runner:
         #print("list_args =", list_args)
         return list_args
 
+    def linear_sys(self):
+        linear = []
+        for i in range(3):
+            linear.append(6 *((self.list_args[i+2] - self.list_args[i+1] * 2 + self.list_args[i])) / 50)
+        return linear
+
+    def calc_vector(self, linear):
+        final_vec = []
+        middle_point = (linear[1] - (linear[0] + linear[2]) / 4) * 4 / 7
+        for i in range(5):
+            if i > 0 and i < 4:
+                if i == 1:
+                    final_vec.append(linear[0] / 2 - 0.25 * middle_point)
+                elif i == 3:
+                    final_vec.append(linear[2] / 2 - 0.25 * middle_point)
+                elif i == 2:
+                    final_vec.append(middle_point)
+            else:
+                final_vec.append(0)
+        return final_vec
+
+    def get_vector(self):
+        linear = self.linear_sys()
+        return self.calc_vector(linear)
 
     def fill_vec_res_list(self):
         self.vec_res = [0.0, 0.0, 0.0, 0.2, 0.0] # to remove
+        vec = self.get_vector()
+        vec_display = []
+        for i in range (len(vec)):
+            if vec[i] < 0:
+                vec_display.append(0)
+            else:
+                vec_display.append(vec[i])
+        print("vector result: [%.1f, %.1f, %.1f, %.1f, %.1f]" % (vec_display[0], vec_display[1], vec_display[2], vec_display[3], vec_display[4]))
+        
 
 
     def display_vector_result(self):
@@ -34,9 +67,8 @@ class Runner:
             if i == len(self.vec_res) - 1:
                 print(f"{self.vec_res[-1]:.1f}]")
                 break
-            print(f"{self.vec_res[i]:.1f}, ", end="")
-
-
+            print(f"{self.vec_res[i]:.1f}, ", end="")       
+        
     def fill_abs_list(self): # abs_list to fill here
         first_point_abs = 0.0
         last_point_abs = 20.0
@@ -56,10 +88,10 @@ class Runner:
 
     def runner(self):
         self.fill_vec_res_list()
-        self.display_vector_result()
-        self.fill_abs_list()
-        self.fill_rad_list()
-        self.display_all()
+        #self.display_vector_result()
+        #self.fill_abs_list()
+        #self.fill_rad_list()
+        #self.display_all()
 
 
 # Memo: Subject example
