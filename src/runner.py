@@ -12,7 +12,6 @@ class Runner:
         self.len_args = len(self.args)
         self.list_args = self.put_args_in_list()
         self.vec_res = []
-        self.abs_list = [] # list to complete for the print of abs value
         self.rad_list = [] # list to complete for the print of rad value
 
 
@@ -71,31 +70,29 @@ class Runner:
             print(f"{self.vec_res[i]:.1f}, ", end="")       
 
 
-    def fill_abs_list(self): # abs_list to fill here
-        first_point_abs = 0
-        last_point_abs = 20
-        self.abs_list = [first_point_abs, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, last_point_abs] # to remove
-
+    def get_abs_value(self, nb_point, i):
+        abs_value = round(20 / (nb_point - 1) * i, 1)
+        return abs_value
 
 
     def fill_rad_list(self): # rad_list to fill here
         first_point_rad = self.list_args[0]
         last_point_rad = self.list_args[-2]
-        self.rad_list = [first_point_rad, 1.7, 1.9, 2.1, 2.1, 2.0, 1.8, 1.8, 2.4, 3.5, last_point_rad] # to remove
+        self.rad_list = [first_point_rad, 1.7, 1.9, 2.1, 2.1, 2.0, 1.8, 1.8, 2.4, 3.5, 12.3, 32.2, last_point_rad] # to remove
 
 
     def display_all(self):
-        for i in range(int(self.list_args[-1])):
-            if i >= len(self.abs_list):
+        nb_point = int(self.list_args[-1])
+        for i in range(nb_point):
+            if i >= nb_point:
                 break
             else:
-                print("abscissa:", f"{self.abs_list[i]:.1f}", "cm\tradius:", f"{self.rad_list[i]:.1f}", "cm")
+                print("abscissa:", f"{self.get_abs_value(nb_point, i):.1f}", "cm\tradius:", f"{self.rad_list[i]:.1f}", "cm")
 
 
     def runner(self):
         self.fill_vec_res_list()
         self.display_vector_result()
-        self.fill_abs_list()
         self.fill_rad_list()
         self.display_all()
 
