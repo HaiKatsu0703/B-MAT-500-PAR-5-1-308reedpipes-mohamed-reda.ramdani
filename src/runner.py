@@ -11,7 +11,7 @@ class Runner:
         self.args = argv
         self.len_args = len(self.args)
         self.list_args = self.put_args_in_list()
-        self.vec_res = [] # list to complete for the print vector result
+        self.vec_res = []
         self.abs_list = [] # list to complete for the print of abs value
         self.rad_list = [] # list to complete for the print of rad value
 
@@ -23,11 +23,13 @@ class Runner:
         #print("list_args =", list_args)
         return list_args
 
+
     def linear_sys(self):
         linear = []
         for i in range(3):
             linear.append(6 *((self.list_args[i+2] - self.list_args[i+1] * 2 + self.list_args[i])) / 50)
         return linear
+
 
     def calc_vector(self, linear):
         final_vec = []
@@ -44,23 +46,22 @@ class Runner:
                 final_vec.append(0)
         return final_vec
 
+
     def get_vector(self):
         linear = self.linear_sys()
         return self.calc_vector(linear)
 
+
     def fill_vec_res_list(self):
-        self.vec_res = [0.0, 0.0, 0.0, 0.2, 0.0] # to remove
         vec = self.get_vector()
-        vec_display = []
         for i in range (len(vec)):
             if vec[i] < 0:
-                vec_display.append(0)
+                self.vec_res.append(0)
             else:
-                vec_display.append(vec[i])
-        print("vector result: [%.1f, %.1f, %.1f, %.1f, %.1f]" % (vec_display[0], vec_display[1], vec_display[2], vec_display[3], vec_display[4]))
-        
+                self.vec_res.append(vec[i])
+        #print("vector result: [%.1f, %.1f, %.1f, %.1f, %.1f]" % (vec_display[0], vec_display[1], vec_display[2], vec_display[3], vec_display[4]))
 
-
+ 
     def display_vector_result(self):
         print("vector result: [", end='')
         for i in range(len(self.vec_res)):
@@ -68,11 +69,13 @@ class Runner:
                 print(f"{self.vec_res[-1]:.1f}]")
                 break
             print(f"{self.vec_res[i]:.1f}, ", end="")       
-        
+
+
     def fill_abs_list(self): # abs_list to fill here
-        first_point_abs = 0.0
-        last_point_abs = 20.0
+        first_point_abs = 0
+        last_point_abs = 20
         self.abs_list = [first_point_abs, 2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, last_point_abs] # to remove
+
 
 
     def fill_rad_list(self): # rad_list to fill here
@@ -83,15 +86,18 @@ class Runner:
 
     def display_all(self):
         for i in range(int(self.list_args[-1])):
-            print("abscissa:", f"{self.abs_list[i]:.1f}", "cm\tradius:", f"{self.rad_list[i]:.1f}", "cm")
+            if i >= len(self.abs_list):
+                break
+            else:
+                print("abscissa:", f"{self.abs_list[i]:.1f}", "cm\tradius:", f"{self.rad_list[i]:.1f}", "cm")
 
 
     def runner(self):
         self.fill_vec_res_list()
-        #self.display_vector_result()
-        #self.fill_abs_list()
-        #self.fill_rad_list()
-        #self.display_all()
+        self.display_vector_result()
+        self.fill_abs_list()
+        self.fill_rad_list()
+        self.display_all()
 
 
 # Memo: Subject example
