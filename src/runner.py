@@ -52,11 +52,12 @@ class Runner:
         self.vec_res = [0.0, 0.0, 0.0, 0.2, 0.0] # to remove
         vec = self.get_vector()
         vec_display = []
+        print(vec)
         for i in range (len(vec)):
-            if vec[i] < 0:
-                vec_display.append(0)
+            if round(vec[i], 1) == -0.0:
+                vec_display.append(0.0)
             else:
-                vec_display.append(vec[i])
+                vec_display.append(round(vec[i], 1))
         print("vector result: [%.1f, %.1f, %.1f, %.1f, %.1f]" % (vec_display[0], vec_display[1], vec_display[2], vec_display[3], vec_display[4]))
         
 
